@@ -86,10 +86,9 @@
   @media (prefers-reduced-motion: reduce) { .dot::before { animation: none; } }
 
   .intro { color: var(--fg-50); text-wrap: pretty; }
-  .intro p + p { margin-top: 24px; }
   .chip {
     display: inline-block;
-    margin: -8px 4px;
+    margin: -8px 6px;
     padding: 2px 8px;
     border-radius: 12px;
     background: var(--fg-5);
@@ -98,6 +97,14 @@
     font-weight: 500;
     line-height: 20px;
     white-space: nowrap;
+  }
+  .chip .tile {
+    width: 16px;
+    height: 16px;
+    margin: -2px 6px 0 0;
+    border-radius: 6px;
+    box-shadow: none;
+    vertical-align: middle;
   }
 
   section { display: flex; flex-direction: column; gap: 22px; }
@@ -117,23 +124,40 @@
     width: 34px;
     height: 34px;
     margin-bottom: 2px;
-    display: grid;
-    place-items: center;
     border-radius: 12px;
-    background: linear-gradient(#2b2b2b, #0d0d0d);
-    color: #fff;
-    font-size: 17px;
-    font-weight: 500;
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1),
-      inset 0 1px 0 rgb(255 255 255 / .12);
+    background: linear-gradient(#2c2c2c, #161616);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
   }
   .row h3 { font-size: 14px; font-weight: 600; line-height: 17.5px; }
   .row p { font-size: 14px; line-height: 20px; color: var(--fg-50); }
 
-  footer { font-size: 14px; line-height: 20px; color: var(--fg-50); }
+  footer { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--fg-50); }
+  footer svg { width: 14px; height: 14px; margin-bottom: 2px; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-solid" gradientUnits="userSpaceOnUse" x1="25" y1="25" x2="75" y2="80"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9c9c9c"/></linearGradient>
+    <linearGradient id="g-fade-l" gradientUnits="userSpaceOnUse" x1="20" y1="50" x2="80" y2="50"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
+    <linearGradient id="g-fade-r" gradientUnits="userSpaceOnUse" x1="32" y1="53" x2="80" y2="53"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#e6e6e6" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="g-ring" gradientUnits="userSpaceOnUse" x1="28" y1="26" x2="74" y2="76"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+    <symbol id="i-book" viewBox="0 0 100 100">
+      <path d="M23 69V33h11v19h11v17z" fill="url(#g-solid)" stroke="url(#g-solid)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M55 69V52h11V33h11v36z" fill="url(#g-solid)" stroke="url(#g-solid)" stroke-width="5" stroke-linejoin="round" opacity=".38"/>
+    </symbol>
+    <symbol id="i-matcher" viewBox="0 0 100 100">
+      <path d="M20 47a24 24 0 0 1 48 0z" fill="url(#g-solid)"/>
+      <path d="M32 53a24 24 0 0 0 48 0z" fill="url(#g-fade-r)"/>
+    </symbol>
+    <symbol id="i-micro" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="20" fill="none" stroke="url(#g-ring)" stroke-width="13"/>
+    </symbol>
+    <symbol id="i-vol" viewBox="0 0 100 100">
+      <path d="M16 69c19 0 20-39 34-39s15 39 34 39z" fill="url(#g-fade-l)"/>
+    </symbol>
+  </defs>
+</svg>
 <main>
   <header>
     <h1>Ajay Kataria</h1>
@@ -150,31 +174,37 @@
     <span class="pill"><span class="dot"></span>Exploring market microstructure</span>
   </nav>
 
-  <div class="intro">
-    <p>I study how markets behave through mathematics, statistics, and computation.</p>
-    <p>My interests lie around <span class="chip">market microstructure</span> stochastic models of markets, <span class="chip">volatility</span> and <span class="chip">systematic trading</span></p>
-  </div>
+  <p class="intro">
+    I study how markets behave through mathematics, statistics, and computation.
+    <br><br>
+    Outside of that, I mostly work on shipping oss
+    <a class="chip" href="https://github.com/nabisan/book"><svg class="tile"><use href="#i-book"/></svg>book</a>
+    which is a price-level order book with a venue-neutral stream format, and
+    <a class="chip" href="https://github.com/nabisan/matcher"><svg class="tile"><use href="#i-matcher"/></svg>matcher</a>
+    which fills a strategy's orders against it.
+  </p>
 
   <section>
-    <h2>Research</h2>
-    <ul class="rows">
-      <li class="row"><span class="tile" aria-hidden="true">λ</span><div><h3>Queue-reactive models</h3><p>Order book dynamics</p></div></li>
-      <li class="row"><span class="tile" aria-hidden="true">σ</span><div><h3>Rough volatility</h3><p>Point processes</p></div></li>
-      <li class="row"><span class="tile" aria-hidden="true">Δ</span><div><h3>Order flow</h3><p>Market impact</p></div></li>
-      <li class="row"><span class="tile" aria-hidden="true">β</span><div><h3>Statistical arbitrage</h3><p>Systematic trading</p></div></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
+    <h2>Open Source</h2>
     <div class="rows">
-      <a class="row" href="https://github.com/nabisan/schrodinger-bridge"><span class="tile" aria-hidden="true">ψ</span><div><h3>Schrödinger bridges</h3><p>Entropic optimal transport</p></div></a>
-      <a class="row" href="https://github.com/nabisan/dnn-meanrev"><span class="tile" aria-hidden="true">μ</span><div><h3>Deep mean reversion</h3><p>Neural networks for mean reversion</p></div></a>
-      <a class="row" href="https://github.com/nabisan/news-sentiment"><span class="tile" aria-hidden="true">ρ</span><div><h3>Market sentiment</h3><p>Signals from news</p></div></a>
+      <a class="row" href="https://github.com/nabisan/book"><svg class="tile"><use href="#i-book"/></svg><div><h3>book</h3><p>Order Book</p></div></a>
+      <a class="row" href="https://github.com/nabisan/matcher"><svg class="tile"><use href="#i-matcher"/></svg><div><h3>matcher</h3><p>Matching Engine</p></div></a>
     </div>
   </section>
 
-  <footer>© 2026 Ajay Kataria.</footer>
+  <section>
+    <h2>Research</h2>
+    <div class="rows">
+      <div class="row"><svg class="tile"><use href="#i-micro"/></svg><div><h3>microstructure</h3><p>Order Flow and Impact</p></div></div>
+      <div class="row"><svg class="tile"><use href="#i-vol"/></svg><div><h3>volatility</h3><p>Rough Vol and Point Processes</p></div></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    Ajay Kataria (nabisan).
+  </footer>
 </main>
 </body>
 </html>
