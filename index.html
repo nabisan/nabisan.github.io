@@ -140,15 +140,14 @@
   <defs>
     <linearGradient id="g-solid" gradientUnits="userSpaceOnUse" x1="25" y1="25" x2="75" y2="80"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9c9c9c"/></linearGradient>
     <linearGradient id="g-fade-l" gradientUnits="userSpaceOnUse" x1="20" y1="50" x2="80" y2="50"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
-    <linearGradient id="g-fade-r" gradientUnits="userSpaceOnUse" x1="32" y1="53" x2="80" y2="53"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#e6e6e6" stop-opacity=".9"/></linearGradient>
     <linearGradient id="g-ring" gradientUnits="userSpaceOnUse" x1="28" y1="26" x2="74" y2="76"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
-    <symbol id="i-book" viewBox="0 0 100 100">
-      <path d="M23 69V33h11v19h11v17z" fill="url(#g-solid)" stroke="url(#g-solid)" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M55 69V52h11V33h11v36z" fill="url(#g-solid)" stroke="url(#g-solid)" stroke-width="5" stroke-linejoin="round" opacity=".38"/>
+    <symbol id="i-incremental" viewBox="0 0 100 100">
+      <rect x="23" y="54" width="14" height="18" rx="5" fill="url(#g-solid)" opacity=".3"/>
+      <rect x="43" y="41" width="14" height="31" rx="5" fill="url(#g-solid)" opacity=".6"/>
+      <rect x="63" y="28" width="14" height="44" rx="5" fill="url(#g-solid)"/>
     </symbol>
-    <symbol id="i-matcher" viewBox="0 0 100 100">
-      <path d="M20 47a24 24 0 0 1 48 0z" fill="url(#g-solid)"/>
-      <path d="M32 53a24 24 0 0 0 48 0z" fill="url(#g-fade-r)"/>
+    <symbol id="i-kernel" viewBox="0 0 100 100">
+      <rect x="31" y="31" width="38" height="38" rx="9" transform="rotate(45 50 50)" fill="url(#g-fade-l)"/>
     </symbol>
     <symbol id="i-micro" viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="20" fill="none" stroke="url(#g-ring)" stroke-width="13"/>
@@ -178,17 +177,17 @@
     I study how markets behave through mathematics, statistics, and computation.
     <br><br>
     Outside of that, I mostly work on shipping oss
-    <a class="chip" href="https://github.com/nabisan/book"><svg class="tile"><use href="#i-book"/></svg>book</a>
-    which is a price-level order book with a venue-neutral stream format, and
-    <a class="chip" href="https://github.com/nabisan/matcher"><svg class="tile"><use href="#i-matcher"/></svg>matcher</a>
-    which fills a strategy's orders against it.
+    <a class="chip" href="https://github.com/nabisan/incremental"><svg class="tile"><use href="#i-incremental"/></svg>incremental</a>
+    which is a self-adjusting computation library for Rust that recomputes only what changed, and
+    <a class="chip" href="https://github.com/nabisan/async_kernel"><svg class="tile"><use href="#i-kernel"/></svg>async_kernel</a>
+    which is a single-threaded deterministic scheduler.
   </p>
 
   <section>
     <h2>Open Source</h2>
     <div class="rows">
-      <a class="row" href="https://github.com/nabisan/book"><svg class="tile"><use href="#i-book"/></svg><div><h3>book</h3><p>Order Book</p></div></a>
-      <a class="row" href="https://github.com/nabisan/matcher"><svg class="tile"><use href="#i-matcher"/></svg><div><h3>matcher</h3><p>Matching Engine</p></div></a>
+      <a class="row" href="https://github.com/nabisan/incremental"><svg class="tile"><use href="#i-incremental"/></svg><div><h3>incremental</h3><p>Self-Adjusting Computation</p></div></a>
+      <a class="row" href="https://github.com/nabisan/async_kernel"><svg class="tile"><use href="#i-kernel"/></svg><div><h3>async_kernel</h3><p>Deterministic Scheduler</p></div></a>
     </div>
   </section>
 
